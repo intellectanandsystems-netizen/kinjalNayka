@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+//Hybrid Inheritance
+class Person
+{
+    char nm[15];
+    public:
+        void get()
+        {
+            cout<<"Enter the Name";
+            cin>>nm;
+        }
+        void show()
+        {
+            cout <<"\nName "<<nm<<endl;
+        }
+};
+
+class Business:virtual public Person
+{
+    protected:
+        int earning;
+    public:
+        void get()
+        {
+            cout<<"Enter the Amount";
+            cin>>earning;
+        }
+        void show()
+        {
+            cout <<"\nEarnings "<<earning<<endl;
+        }
+};
+
+class Job:public virtual Person
+{
+    protected:
+  int salary;
+    public:
+        void get()
+        {
+            cout<<"Enter the Salary Amount";
+            cin>>salary;
+        }
+        void show()
+        {
+            cout <<"\nSalary is  "<<salary<<endl;
+        }
+};
+
+class NetIncome:public Business,public Job
+{
+        int amt;
+        public:
+        //overriding
+            void get()
+            {
+                Person::get();
+                Business::get();
+                Job::get();
+                
+            }
+            void show()
+            {
+                Person::show();
+                Business::show();
+                Job::show();
+                amt=earning+salary;
+                cout <<"\n Total Income "<<amt<<endl;
+            }
+    
+};
+int main()
+{
+    NetIncome n1;
+    n1.get();
+    n1.show();
+    return 0;
+}

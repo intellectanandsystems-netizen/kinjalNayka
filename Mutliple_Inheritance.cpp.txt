@@ -1,0 +1,87 @@
+#include <iostream>
+using namespace std;
+class Theory
+{
+    protected:
+    int mks;
+    public:
+        Theory()
+        {
+            mks=0;
+        }
+        Theory(int mks)
+        {
+            this->mks=mks;
+        }
+        void get()
+        {
+            cout <<"Enter the Theory Marks ::";
+            cin>>mks;
+        }
+        void show()
+        {
+            cout <<"Theory Marks "<<mks<<endl;
+        }
+};
+
+class Practical
+{
+    protected:
+    int mks;
+    public:
+        Practical()
+        {
+            mks=0;
+        }
+        Practical(int mks)
+        {
+            this->mks=mks;
+        }
+        void get()
+        {
+            cout <<"Enter the Practical Marks ::";
+            cin>>mks;
+        }
+        void show()
+        {
+            cout <<"Practical Marks "<<mks<<endl;
+        }
+};
+
+class Result: public Theory,public Practical
+{
+  public:
+        Result()
+        {
+           
+        }
+        Result(int tmks,int pmks):Theory(tmks),Practical(pmks)
+        {
+            
+        }
+        void get()
+        {
+            Theory::get();
+            Practical::get();
+        }
+        void show()
+        {
+            Theory::show();
+            Practical::show();
+            if ( Theory::mks>=35 && Practical::mks>=15)
+                    cout <<"\n Pass ";
+            else
+                    cout <<"\n Fail ";
+        }
+};
+int main()
+{
+    Result r1,r2(33,25);
+    r1.get();
+    r1.show();
+    
+    r2.show();
+    
+    return 0;
+}
+ 

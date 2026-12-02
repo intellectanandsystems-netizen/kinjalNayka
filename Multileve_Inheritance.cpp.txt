@@ -1,0 +1,117 @@
+#include <iostream>
+#include<string.h>
+using namespace std;
+class emp
+{
+  int eno;
+  char enm[15];
+  protected:
+    int sal;
+  public:
+  emp()
+  {
+      cout <<"\n Emp Constructor "<<endl;
+      eno=sal=0;
+      strcpy(enm,"");
+  }
+  emp(int eno,char enm[15],int sal)
+  {
+      cout <<"\nParam Emp Constructor "<<endl;
+      this->eno=eno;
+      this->sal=sal;
+      strcpy(this->enm,enm);
+  }
+  void get()
+  {
+      cout <<"enter eno, ename and salary :: ";
+      cin >> eno>>enm>>sal;
+  }
+  void show()
+  {
+            cout << eno<<"\t"<< enm<<"\t"<<sal<<endl;
+  }
+  ~emp()
+  {
+      cout <<"\n Emp Destructor "<<endl;
+  }
+};
+
+class salary :public emp
+{
+  float hra,da,pf;
+  protected:
+        int netsal;
+  public:
+  salary()
+  {
+      cout <<"\n Salary Constructor "<<endl;
+      hra=da=pf=netsal=0;
+      
+  }
+  salary(int eno,char enm[15],int sal):emp(eno,enm,sal)
+  {
+      cout <<"\n Param Salary Constructor "<<endl;
+      hra=da=pf=netsal=0;
+  }  
+  void show()
+  {
+      emp::show();
+            hra=0.15*sal;
+            da=0.10*sal;
+            pf=0.08*sal;
+            netsal=sal+hra+da-pf;
+            //30 sal
+            //days ?
+            cout <<"\n HRA is "<< hra<<endl;
+            cout <<"\n DA is "<< da<<endl;
+            cout <<"\n PF is "<< pf<<endl;
+            cout <<"\n Netsal is "<< netsal<<endl;
+  }
+  ~salary()
+  {
+      cout <<"\n Salary Destructor "<<endl;
+  }
+};
+class bonus : public salary
+{
+int bamt;
+    public:
+   bonus()
+  {
+      cout <<"\n Bonus Constructor "<<endl;
+      bamt=0;
+      
+  }
+  bonus(int eno,char enm[15],int sal):salary(eno,enm,sal)
+  {
+      cout <<"\n Param Bonus Constructor "<<endl;
+      bamt=0;
+  } 
+        void show()
+        {
+            salary::show();
+            if (netsal>=15000)
+                bamt=netsal*0.40;
+            else if (netsal>=5000)
+                bamt=netsal*0.20;
+            else
+                bamt=netsal*0.10;
+            cout <<"bonus Amount "<<bamt<<endl;    
+            
+        }
+    ~bonus()
+    {
+      cout <<"\n Bonus Destructor "<<endl;
+    }
+    
+};
+
+int main()
+{
+    bonus b1,b2(200,"aaaa",3000);
+    b1.get();
+    b1.show();
+    b2.show();
+    
+    return 0;
+}
