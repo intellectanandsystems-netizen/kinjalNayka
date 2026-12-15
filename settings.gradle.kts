@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "sharedpreference"
+rootProject.name = "p1"
 include(":app")
  

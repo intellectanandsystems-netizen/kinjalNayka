@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.sharedpreference"
+    namespace = "com.example.p1"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.sharedpreference"
+        applicationId = "com.example.p1"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
