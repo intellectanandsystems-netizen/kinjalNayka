@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
+import com.example.campus.R
 
 class ProfileActivity : AppCompatActivity() {
 
@@ -12,8 +13,11 @@ class ProfileActivity : AppCompatActivity() {
     private lateinit var etMobile: EditText
     private lateinit var spinnerCourse: Spinner
     private lateinit var spinnerSemester: Spinner
-    private lateinit var btnSave: Button
+    private lateinit var tvStudentId: TextView
+    private lateinit var ivProfilePhoto: ImageView
+    private lateinit var btnEditSave: Button
 
+    private var isEditing = false
     private val PREF_NAME = "EduSolvePrefs"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +34,9 @@ class ProfileActivity : AppCompatActivity() {
         etMobile = findViewById(R.id.etMobile)
         spinnerCourse = findViewById(R.id.spinnerCourse)
         spinnerSemester = findViewById(R.id.spinnerSemester)
-        btnSave = findViewById(R.id.btnSave)
+        tvStudentId = findViewById(R.id.tvStudentId)
+        ivProfilePhoto = findViewById(R.id.ivProfilePhoto)
+        btnEditSave = findViewById(R.id.btnEditSave)
 
         // Setup Spinners
         ArrayAdapter.createFromResource(
@@ -51,52 +57,79 @@ class ProfileActivity : AppCompatActivity() {
             spinnerSemester.adapter = adapter
         }
 
-        // Load existing values from SharedPreferences
-        val prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
-        etStudentName.setText(prefs.getString("reg_name", ""))
-        etEmail.setText(prefs.getString("reg_email", ""))
-        etMobile.setText(prefs.getString("reg_mobile", ""))
+        loadUserData()
 
-        val course = prefs.getString("reg_course", "")
-        if (course != null) {
-            val courseAdapter = spinnerCourse.adapter as ArrayAdapter<String>
-            val position = courseAdapter.getPosition(course)
-            if (position >= 0) spinnerCourse.setSelection(position)
-        }
+        setEditingEnabled(false)
 
-        val semester = prefs.getString("reg_semester", "")
-        if (semester != null) {
-            val semesterAdapter = spinnerSemester.adapter as ArrayAdapter<String>
-            val position = semesterAdapter.getPosition(semester)
-            if (position >= 0) spinnerSemester.setSelection(position)
-        }
-
-        btnSave.setOnClickListener {
-            val name = etStudentName.text.toString().trim()
-            val email = etEmail.text.toString().trim()
-            val mobile = etMobile.text.toString().trim()
-            val courseSelection = spinnerCourse.selectedItem.toString()
-            val semesterSelection = spinnerSemester.selectedItem.toString()
-
-            if (name.isEmpty()) {
-                etStudentName.error = "Enter Name"
-                etStudentName.requestFocus()
-            } else if (email.isEmpty()) {
-                etEmail.error = "Enter Email"
-                etEmail.requestFocus()
+        btnEditSave.setOnClickListener {
+            if (!isEditing) {
+                // Switch to edit mode
+                isEditing = true
+                setEditingEnabled(true)
+                btnEditSave.text = "SAVE CHANGES"
             } else {
-                prefs.edit().apply {
-                    putString("reg_name", name)
-                    putString("reg_email", email)
-                    putString("reg_mobile", mobile)
-                    putString("reg_course", courseSelection)
-                    putString("reg_semester", semesterSelection)
-                    apply()
-                }
+                // Validate and save
+                val name = etStudentName.text.toString().trim()
+                val email = etEmail.text.toString().trim()
+                val mobile = etMobile.text.toString().trim()
+                val courseSelection = spinnerCourse.selectedItem.toString()
+                val semesterSelection = spinnerSemester.selectedItem.toString()
 
-                Toast.makeText(this, "Profile Updated Successfully!", Toast.LENGTH_SHORT).show()
-                finish()
+                if (name.isEmpty()) {
+                    etStudentName.error = "Enter Name"
+                    etStudentName.requestFocus()
+                } else if (email.isEmpty()) {
+                    etEmail.error = "Enter Email / Student ID"
+                    etEmail.requestFocus()
+                } else {
+                    val prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
+                    prefs.edit().apply {
+                        putString("reg_name", name)
+                        putString("reg_email", email)
+                        putString("reg_mobile", mobile)
+                        putString("reg_course", courseSelection)
+                        putString("reg_semester", semesterSelection)
+                        apply()
+                    }
+
+                    Toast.makeText(this, "Profile Updated Successfully!", Toast.LENGTH_SHORT).show()
+
+                    isEditing = false
+                    setEditingEnabled(false)
+                    btnEditSave.text = "EDIT PROFILE"
+                    loadUserData()
+                }
             }
         }
+    }
+
+    private fun loadUserData() {
+        val prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
+        val name = prefs.getString("reg_name", "Rahul Patel") ?: "Rahul Patel"
+        val email = prefs.getString("reg_email", "BCA-2023-045") ?: "BCA-2023-045"
+        val mobile = prefs.getString("reg_mobile", "9876543210") ?: "9876543210"
+        val course = prefs.getString("reg_course", "BCA") ?: "BCA"
+        val semester = prefs.getString("reg_semester", "Semester 5") ?: "Semester 5"
+
+        etStudentName.setText(name)
+        etEmail.setText(email)
+        etMobile.setText(mobile)
+        tvStudentId.text = "ID: $email"
+
+        val courseAdapter = spinnerCourse.adapter as ArrayAdapter<String>
+        val coursePos = courseAdapter.getPosition(course)
+        if (coursePos >= 0) spinnerCourse.setSelection(coursePos)
+
+        val semesterAdapter = spinnerSemester.adapter as ArrayAdapter<String>
+        val semPos = semesterAdapter.getPosition(semester)
+        if (semPos >= 0) spinnerSemester.setSelection(semPos)
+    }
+
+    private fun setEditingEnabled(enabled: Boolean) {
+        etStudentName.isEnabled = enabled
+        etEmail.isEnabled = enabled
+        etMobile.isEnabled = enabled
+        spinnerCourse.isEnabled = enabled
+        spinnerSemester.isEnabled = enabled
     }
 }

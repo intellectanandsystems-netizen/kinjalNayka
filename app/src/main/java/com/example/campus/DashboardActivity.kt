@@ -77,6 +77,7 @@ class DashboardActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_dashboard -> { /* already here */ }
                 R.id.nav_attendance -> openScreen("Attendance")
+                R.id.nav_timetable -> openScreen("Timetable")
                 R.id.nav_assignments -> openScreen("Assignments")
                 R.id.nav_exams -> openScreen("Examinations")
                 R.id.nav_profile -> openScreen("Profile")
@@ -128,11 +129,18 @@ class DashboardActivity : AppCompatActivity() {
         findViewById<MaterialCardView>(R.id.cardAssignments).setOnClickListener { openScreen("Assignments") }
         findViewById<MaterialCardView>(R.id.cardExams).setOnClickListener { openScreen("Examinations") }
         findViewById<MaterialCardView>(R.id.cardProfile).setOnClickListener { openScreen("Profile") }
+        findViewById<MaterialCardView>(R.id.cardTimetable).setOnClickListener { openScreen("Timetable") }
     }
 
     private fun openScreen(name: String) {
         if (name == "Profile") {
             startActivity(Intent(this, ProfileActivity::class.java))
+        } else if (name == "Attendance") {
+            startActivity(Intent(this, AttendanceActivity::class.java))
+        } else if (name == "Timetable") {
+            startActivity(Intent(this, TimetableActivity::class.java))
+        } else if (name == "Assignments") {
+            startActivity(Intent(this, AssignmentActivity::class.java))
         } else {
             Toast.makeText(this, "$name screen", Toast.LENGTH_SHORT).show()
         }
