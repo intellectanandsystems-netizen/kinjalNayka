@@ -17,6 +17,21 @@
             android:id="@+id/nav_exams"
             android:title="Examinations" />
         <item
+            android:id="@+id/nav_results"
+            android:title="Exam Results" />
+        <item
+            android:id="@+id/nav_fees"
+            android:title="Fee Dues &amp; Payments" />
+        <item
+            android:id="@+id/nav_notices"
+            android:title="Campus Notices" />
+        <item
+            android:id="@+id/nav_feedback"
+            android:title="Faculty Feedback" />
+        <item
+            android:id="@+id/nav_settings"
+            android:title="Settings" />
+        <item
             android:id="@+id/nav_profile"
             android:title="Profile" />
     </group>

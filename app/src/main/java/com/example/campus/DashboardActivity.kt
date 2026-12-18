@@ -80,6 +80,11 @@ class DashboardActivity : AppCompatActivity() {
                 R.id.nav_timetable -> openScreen("Timetable")
                 R.id.nav_assignments -> openScreen("Assignments")
                 R.id.nav_exams -> openScreen("Examinations")
+                R.id.nav_results -> openScreen("Results")
+                R.id.nav_fees -> openScreen("Fees")
+                R.id.nav_notices -> openScreen("Notices")
+                R.id.nav_feedback -> openScreen("Feedback")
+                R.id.nav_settings -> openScreen("Settings")
                 R.id.nav_profile -> openScreen("Profile")
                 R.id.nav_logout -> logout()
             }
@@ -125,11 +130,27 @@ class DashboardActivity : AppCompatActivity() {
     }
 
     private fun setupQuickCards() {
-        findViewById<MaterialCardView>(R.id.cardAttendance).setOnClickListener { openScreen("Attendance") }
-        findViewById<MaterialCardView>(R.id.cardAssignments).setOnClickListener { openScreen("Assignments") }
-        findViewById<MaterialCardView>(R.id.cardExams).setOnClickListener { openScreen("Examinations") }
-        findViewById<MaterialCardView>(R.id.cardProfile).setOnClickListener { openScreen("Profile") }
-        findViewById<MaterialCardView>(R.id.cardTimetable).setOnClickListener { openScreen("Timetable") }
+        val cards = listOf(
+            R.id.cardAttendance to "Attendance",
+            R.id.cardAssignments to "Assignments",
+            R.id.cardExams to "Examinations",
+            R.id.cardProfile to "Profile",
+            R.id.cardTimetable to "Timetable",
+            R.id.cardResults to "Results",
+            R.id.cardFees to "Fees",
+            R.id.cardNotices to "Notices",
+            R.id.cardFeedback to "Feedback",
+            R.id.cardSettings to "Settings"
+        )
+        for ((id, screenName) in cards) {
+            val card = findViewById<MaterialCardView>(id)
+            card?.setOnClickListener { openScreen(screenName) }
+            card?.let {
+                if (it.childCount > 0) {
+                    it.getChildAt(0).setOnClickListener { openScreen(screenName) }
+                }
+            }
+        }
     }
 
     private fun openScreen(name: String) {
@@ -141,6 +162,18 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(Intent(this, TimetableActivity::class.java))
         } else if (name == "Assignments") {
             startActivity(Intent(this, AssignmentActivity::class.java))
+        } else if (name == "Examinations") {
+            startActivity(Intent(this, ExaminationActivity::class.java))
+        } else if (name == "Results") {
+            startActivity(Intent(this, ResultActivity::class.java))
+        } else if (name == "Fees") {
+            startActivity(Intent(this, FeesActivity::class.java))
+        } else if (name == "Notices") {
+            startActivity(Intent(this, NoticeActivity::class.java))
+        } else if (name == "Feedback") {
+            startActivity(Intent(this, FeedbackActivity::class.java))
+        } else if (name == "Settings") {
+            startActivity(Intent(this, SettingsActivity::class.java))
         } else {
             Toast.makeText(this, "$name screen", Toast.LENGTH_SHORT).show()
         }
